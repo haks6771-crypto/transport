@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e5a63"/>
+      <stop offset="0.45" stop-color="#083f57"/>
+      <stop offset="1" stop-color="#04182e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#cfeef5" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#9fd4e2" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="spec" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- deep teal to midnight-blue ground (full bleed for maskable) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="36" y="36" width="440" height="440" rx="104" fill="#ffffff" fill-opacity="0.05"
+        stroke="#bfe9f2" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- specular top edge -->
+  <path d="M92 52 Q256 34 420 52" fill="none" stroke="url(#spec)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- metro train, side view, behind -->
+  <g stroke="#dff6fb" stroke-width="7" stroke-linejoin="round">
+    <path d="M238 218 L356 218 Q420 218 438 282 Q446 312 438 336 L438 356 L238 356 Z"
+          fill="url(#glass)"/>
+  </g>
+  <g fill="#06303f" fill-opacity="0.72" stroke="#dff6fb" stroke-width="5">
+    <rect x="262" y="244" width="52" height="66" rx="10"/>
+    <rect x="330" y="244" width="52" height="66" rx="10"/>
+    <path d="M398 244 L414 244 Q430 272 432 310 L398 310 Z"/>
+  </g>
+  <path d="M238 226 L360 226 Q408 226 428 268" fill="none" stroke="url(#spec)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="424" cy="334" r="7" fill="#eafcff"/>
+
+  <!-- double-decker bus, front view, in front -->
+  <g stroke="#f2fcff" stroke-width="7" stroke-linejoin="round">
+    <path d="M104 372 L104 196 Q104 152 148 152 L206 152 Q250 152 250 196 L250 372
+             L250 388 Q250 402 236 402 L222 402 L222 386 L132 386 L132 402 L118 402
+             Q104 402 104 388 Z" fill="url(#glass)"/>
+  </g>
+  <g fill="#06303f" fill-opacity="0.72" stroke="#f2fcff" stroke-width="5">
+    <rect x="122" y="176" width="48" height="40" rx="9"/>
+    <rect x="184" y="176" width="48" height="40" rx="9"/>
+    <rect x="140" y="232" width="74" height="30" rx="8"/>
+    <rect x="122" y="282" width="48" height="46" rx="9"/>
+    <rect x="184" y="282" width="48" height="46" rx="9"/>
+  </g>
+  <circle cx="130" cy="356" r="11" fill="#06303f" fill-opacity="0.72" stroke="#f2fcff" stroke-width="5"/>
+  <circle cx="224" cy="356" r="11" fill="#06303f" fill-opacity="0.72" stroke="#f2fcff" stroke-width="5"/>
+  <path d="M118 168 Q177 152 236 168" fill="none" stroke="url(#spec)" stroke-width="5" stroke-linecap="round"/>
+</svg>
