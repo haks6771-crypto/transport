@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>交通工具</title>
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0c1118">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,54 +13,117 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
+  :root {
+    --bg: #0c1118;
+    --card: #141b26;
+    --card-hi: #182130;
+    --border: #263242;
+    --border-hi: #3a4a61;
+    --text: #f4f7fb;
+    --muted: #9fb0c3;
+    --faint: #64748b;
+    --accent: #7aa7c7;
+    --soon: #ff453a;
+    --last: #ffd60a;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { background: #0a0a0a; color: #fff; }
+  html, body { background: var(--bg); color: var(--text); }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
     min-height: 100dvh;
-    padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px calc(env(safe-area-inset-bottom, 0px) + 10px);
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px calc(env(safe-area-inset-bottom, 0px) + 8px);
     max-width: 560px; margin: 0 auto;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #16202e 0%, var(--bg) 55%);
   }
-  header { display: flex; align-items: center; gap: 10px; height: 46px; }
-  h1 { font-size: 26px; font-weight: 700; flex: 1; letter-spacing: .02em; }
-  .toggle { display: flex; background: #1c1c1e; border-radius: 999px; padding: 3px; }
+  header { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+  h1 { font-size: 25px; font-weight: 800; flex: 1; letter-spacing: .02em; white-space: nowrap; }
+  .toggle {
+    display: flex; background: #111927; border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px;
+  }
   .toggle button {
-    border: 0; background: transparent; color: #8e8e93; font-size: 15px; font-weight: 600;
-    padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all .25s ease;
+    border: 0; background: transparent; color: var(--muted); font: inherit;
+    font-size: 15px; font-weight: 600; min-height: 40px;
+    padding: 6px 13px; border-radius: 999px; cursor: pointer;
+    transition: background .2s ease, color .2s ease;
   }
-  .toggle button.on { background: #fff; color: #000; }
+  .toggle button.on {
+    background: var(--text); color: #0c1118;
+    box-shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
   #refresh {
-    border: 0; background: #1c1c1e; color: #fff; width: 38px; height: 38px; border-radius: 50%;
-    font-size: 19px; cursor: pointer; transition: transform .4s ease; line-height: 1;
+    border: 1px solid var(--border); background: #111927; color: var(--text);
+    width: 44px; height: 44px; border-radius: 50%; flex: none;
+    font-size: 19px; cursor: pointer; line-height: 1;
+    transition: transform .45s ease, border-color .2s ease, background .2s ease;
   }
+  #refresh:active { background: var(--card-hi); }
   #refresh.spin { transform: rotate(360deg); }
-  .sec { font-size: 19px; height: 30px; display: flex; align-items: center; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sec {
+    width: 100%; min-height: 44px; border: 0; background: transparent; cursor: pointer;
+    font: inherit; font-size: 18px; color: var(--text);
+    display: flex; align-items: center; gap: 6px; padding: 4px 2px; text-align: left;
+  }
+  .sec .chev {
+    font-size: 15px; color: var(--muted); line-height: 1;
+    transition: transform .22s ease;
+  }
+  .sec[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+  .sec-body {
+    display: grid; grid-template-rows: 1fr;
+    transition: grid-template-rows .26s ease, opacity .22s ease;
+  }
+  .sec-body.collapsed { grid-template-rows: 0fr; opacity: 0; }
+  .sec-inner { overflow: hidden; min-height: 0; }
   .card {
-    background: #171719; border: 1px solid #26262a; border-radius: 18px;
-    padding: 10px 16px; margin-bottom: 9px; display: flex; align-items: center; gap: 8px;
-    width: 100%; text-align: left; color: #fff; font: inherit;
+    position: relative;
+    background: linear-gradient(180deg, var(--card-hi), var(--card));
+    border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04);
+    padding: 8px 16px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; text-align: left; color: var(--text); font: inherit;
+    animation: rise .22s ease both;
+  }
+  @keyframes rise {
+    from { opacity: .35; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   button.card { cursor: pointer; transition: transform .15s ease, border-color .2s ease; }
   button.card:active { transform: scale(.985); }
-  button.card.focused { border-color: #48484e; }
-  .route { font-size: 30px; font-weight: 800; min-width: 86px; line-height: 1.05; }
-  .route .fare { display: block; font-size: 13px; font-weight: 500; color: #aeaeb2; margin-top: 3px; }
-  .station { font-size: 22px; font-weight: 700; min-width: 86px; line-height: 1.1; }
-  .deps { flex: 1; display: flex; justify-content: flex-end; gap: 26px; }
-  .dep { text-align: right; min-width: 74px; }
-  .mins { font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .mins small { font-size: 17px; font-weight: 700; }
-  .mins.soon { color: #ff453a; }
-  .clock { font-size: 14px; color: #aeaeb2; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .tag { font-size: 11px; color: #8e8e93; margin-top: 2px; }
-  .tag.last { color: #ffd60a; }
-  .empty { flex: 1; text-align: right; font-size: 18px; font-weight: 600; color: #8e8e93; }
-  #showAll {
-    display: none; width: 100%; border: 0; background: #1c1c1e; color: #fff; font: inherit;
-    font-size: 16px; font-weight: 600; padding: 13px; border-radius: 16px; cursor: pointer; margin-top: 2px;
+  .card.next { border-color: var(--border-hi); }
+  .card.next::before {
+    content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--accent);
   }
-  #updated { text-align: center; font-size: 12px; color: #636366; height: 20px; line-height: 20px; }
+  button.card.focused { border-color: var(--accent); }
+  .route { font-size: 29px; font-weight: 800; min-width: 84px; line-height: 1.05; letter-spacing: .01em; }
+  .route .fare { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 3px; letter-spacing: 0; }
+  .station { font-size: 21px; font-weight: 700; min-width: 84px; line-height: 1.1; }
+  .deps { flex: 1; display: flex; justify-content: flex-end; gap: 24px; }
+  .dep { text-align: right; min-width: 72px; }
+  .dep + .dep { opacity: .82; }
+  .mins { font-size: 38px; font-weight: 800; line-height: 1.02; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .mins small { font-size: 16px; font-weight: 700; color: var(--muted); }
+  .mins.soon { color: var(--soon); }
+  .mins.soon small { color: var(--soon); }
+  .clock { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .clock .last { color: var(--last); }
+  .empty { flex: 1; text-align: right; font-size: 17px; font-weight: 600; color: var(--faint); }
+  #showAll {
+    display: none; width: 100%; border: 1px solid var(--border); background: #111927;
+    color: var(--text); font: inherit; font-size: 16px; font-weight: 600;
+    min-height: 48px; padding: 13px; border-radius: 16px; cursor: pointer; margin-top: 2px;
+    transition: background .2s ease, transform .15s ease;
+  }
+  #showAll:active { background: var(--card-hi); transform: scale(.99); }
+  #updated { text-align: center; font-size: 12px; color: var(--faint); height: 20px; line-height: 20px; font-variant-numeric: tabular-nums; }
   .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -78,12 +141,12 @@
 
 <script>
 "use strict";
-/* Stop IDs verified 2026-12-28 against KMB route-stop API (service_type 1):
+/* Stop IDs verified 2026-12-28/29 against KMB route-stop API (service_type 1):
    新田圍邨 37081D4663FE178E / 新田圍巴士總站 6EA80E205DBCBFB5 /
-   秦石邨石瑩樓 B818259F753A3BE2 (towards Sun Tin Wai side) /
-   秦石邨石瑩樓 F139E189918C1F86 (282/81K work-bound alighting side).
+   秦石邨石瑩樓 B818259F753A3BE2 (towards Sun Tin Wai side).
    dir+seq pin the exact boarding point because circular/terminus stops
-   return arrivals for other legs too. Fares: Transport Department full fare. */
+   return arrivals for other legs too (281 home: seq 3 only, seq 6 is the
+   same-name stop heading back to Tai Wai). Fares: Transport Department full fare. */
 const KMB = "https://data.etabus.gov.hk/v1/transport/kmb/eta/";
 const MTR = "https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TML&sta=";
 
@@ -123,6 +186,8 @@ const MODES = {
           ]},
         { type: "bus", route: "87B", fare: "7.8", mtr: "KAT",
           queries: [{ stop: "B818259F753A3BE2", dir: "I", seq: 27 }] },  // 秦石邨石瑩樓 → 新田圍巴士總站
+        { type: "bus", route: "281", fare: "4.9", mtr: "KAT",
+          queries: [{ stop: "B818259F753A3BE2", dir: "O", seq: 3 }] },   // 秦石邨石瑩樓 → 新田圍邨 (循環線 seq 3)
       ]},
     ],
   },
@@ -148,6 +213,19 @@ const showAllBtn = document.getElementById("showAll");
 
 function cardKey(c) { return c.type === "bus" ? "bus-" + c.route : "mtr-" + c.sta; }
 
+/* 收起/展開記憶：分上班/收工、分巴士/港鐵，記住上次狀態 */
+const SEC_KEY = "transport-sections-v1";
+let collapsed = { work: { bus: false, mtr: false }, home: { bus: false, mtr: false } };
+try {
+  const saved = JSON.parse(localStorage.getItem(SEC_KEY) || "null");
+  if (saved) for (const m of ["work", "home"])
+    for (const s of ["bus", "mtr"])
+      if (saved[m] && typeof saved[m][s] === "boolean") collapsed[m][s] = saved[m][s];
+} catch (e) {}
+function saveCollapsed() {
+  try { localStorage.setItem(SEC_KEY, JSON.stringify(collapsed)); } catch (e) {}
+}
+
 function render() {
   titleEl.textContent = MODES[mode].title;
   document.getElementById("btnWork").classList.toggle("on", mode === "work");
@@ -169,10 +247,30 @@ function render() {
         return (nextTime(a) === Infinity) - (nextTime(b) === Infinity);   // 港鐵：固定次序，無班次沉底
       });
     if (!visible.length) continue;
-    const h = document.createElement("div");
-    h.className = "sec"; h.textContent = sec.head;
+    const secId = sec.cards[0].type;   // "bus" | "mtr"
+    const isCollapsed = !focusCard && collapsed[mode][secId];
+    const h = document.createElement("button");
+    h.type = "button";
+    h.className = "sec";
+    h.setAttribute("aria-expanded", String(!isCollapsed));
+    h.innerHTML = `<span>${sec.head}</span><span class="chev">▾</span>`;
+    h.addEventListener("click", () => {
+      collapsed[mode][secId] = !collapsed[mode][secId];
+      saveCollapsed();
+      render();
+    });
     main.appendChild(h);
-    for (const c of visible) main.appendChild(renderCard(c));
+    const body = document.createElement("div");
+    body.className = "sec-body" + (isCollapsed ? " collapsed" : "");
+    const inner = document.createElement("div");
+    inner.className = "sec-inner";
+    visible.forEach((c, i) => {
+      const el = renderCard(c);
+      if (i === 0 && nextTime(c) !== Infinity) el.classList.add("next");   // 最近一班：淡藍左邊accent
+      inner.appendChild(el);
+    });
+    body.appendChild(inner);
+    main.appendChild(body);
   }
   showAllBtn.style.display = focusRoute ? "block" : "none";
 }
@@ -184,9 +282,11 @@ function depHtml(d) {
   const clock = new Date(d.time).toLocaleTimeString("zh-HK", {
     timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   });
-  const tag = d.tag ? `<div class="tag${d.tag === "最後班次" ? " last" : ""}">${d.tag}</div>` : "";
+  const tag = d.tag
+    ? ` · <span${d.tag === "最後班次" ? ' class="last"' : ""}>${d.tag}</span>`
+    : "";
   return `<div class="dep"><div class="mins${soon ? " soon" : ""}">${big}</div>` +
-         `<div class="clock">${clock}</div>${tag}</div>`;
+         `<div class="clock">${clock}${tag}</div></div>`;
 }
 
 function renderCard(c) {

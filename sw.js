@@ -1,6 +1,6 @@
 "use strict";
 /* App-shell cache only. Live KMB/MTR API responses are never cached. */
-const CACHE = "transport-shell-v1";
+const CACHE = "transport-shell-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", (e) => {
